@@ -1,6 +1,7 @@
-
+use starmanach::math::quaternion::Quaternion;
+use starmanach::math::stumpff;
 fn main() {
-    
+    println!("{}", stumpff::first(0.00000000000001));
 //    let kepler =  kepler::KeplerEquation {ecc :  20.0} ;
 //    let result = kepler.solve(5000.0);
 //    match result {

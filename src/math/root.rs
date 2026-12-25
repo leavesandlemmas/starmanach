@@ -219,7 +219,6 @@ impl fmt::Display for Solution {
 use std::error::Error;
 use std::fmt;
 
-// Errors for lexical analysis
 #[derive(Debug)]
 pub struct SolveError {
     message: String,

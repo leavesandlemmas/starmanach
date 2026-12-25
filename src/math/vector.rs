@@ -1,5 +1,6 @@
 // standard imports
 use std::fmt;
+use std::ops::Index;
 use std::ops::{Add, AddAssign};
 use std::ops::{Sub, SubAssign};
 
@@ -11,16 +12,33 @@ pub struct Vector <const DIM: usize> {
 }
 
 
+pub trait VectorExpression : Index<usize> {
+    fn eval(_ : usize) -> Scalar; 
+}
+
 impl<const DIM:usize> Vector<DIM> {
     
-    pub fn dot(&self, other : Self) -> Scalar {
+    pub fn dot(&self, other : &Self) -> Scalar {
         let mut acc : Scalar = 0.0;
         for i in 0..DIM {
             acc += self.data[i] * other.data[i];
         }
         acc
     }
-}
+
+    pub fn norm_sq(&self) -> Scalar {
+        self.dot(&self)
+    }
+
+    pub fn norm(&self) -> Scalar {
+        self.norm_sq().sqrt()
+    }
+
+    pub fn abs(&self) -> Scalar {
+        self.norm()
+    }
+    
+}   
 
 type Vector2f = Vector<2>;
 type Vector3f = Vector<3>;
