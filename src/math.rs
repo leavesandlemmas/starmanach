@@ -1,6 +1,5 @@
-pub mod root;
-pub mod real;
 pub mod quaternion;
-pub mod vector;
+pub mod real;
+pub mod root;
 pub mod stumpff;
-
+pub mod vector;

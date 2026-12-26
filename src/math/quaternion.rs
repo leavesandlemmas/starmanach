@@ -1,4 +1,4 @@
-use crate::math::real::{Real, PI};
+use crate::math::real::{PI, Real};
 // standard imports
 
 use std::fmt;

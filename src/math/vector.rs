@@ -7,19 +7,17 @@ use std::ops::{Sub, SubAssign};
 type Scalar = f64;
 
 #[derive(Debug)]
-pub struct Vector <const DIM: usize> {
-    data : [Scalar; DIM],
+pub struct Vector<const DIM: usize> {
+    data: [Scalar; DIM],
 }
 
-
-pub trait VectorExpression : Index<usize> {
-    fn eval(_ : usize) -> Scalar; 
+pub trait VectorExpression: Index<usize> {
+    fn eval(_: usize) -> Scalar;
 }
 
-impl<const DIM:usize> Vector<DIM> {
-    
-    pub fn dot(&self, other : &Self) -> Scalar {
-        let mut acc : Scalar = 0.0;
+impl<const DIM: usize> Vector<DIM> {
+    pub fn dot(&self, other: &Self) -> Scalar {
+        let mut acc: Scalar = 0.0;
         for i in 0..DIM {
             acc += self.data[i] * other.data[i];
         }
@@ -37,61 +35,48 @@ impl<const DIM:usize> Vector<DIM> {
     pub fn abs(&self) -> Scalar {
         self.norm()
     }
-    
-}   
+}
 
 type Vector2f = Vector<2>;
 type Vector3f = Vector<3>;
 type Vector4f = Vector<4>;
 
-
 impl<const DIM: usize> Add for Vector<DIM> {
     type Output = Vector<DIM>;
-    
-    fn add(self, other : Self) -> Self::Output {
-        let mut data : [Scalar; DIM] = self.data;
+
+    fn add(self, other: Self) -> Self::Output {
+        let mut data: [Scalar; DIM] = self.data;
         for i in 0..DIM {
             data[i] += other.data[i];
         }
-        Self::Output {data}
+        Self::Output { data }
     }
-    
 }
 
-
 impl<const DIM: usize> AddAssign for Vector<DIM> {
-
-    fn add_assign(&mut self, other : Self) {
+    fn add_assign(&mut self, other: Self) {
         for i in 0..DIM {
             self.data[i] += other.data[i];
         }
     }
-    
 }
 
 impl<const DIM: usize> Sub for Vector<DIM> {
     type Output = Vector<DIM>;
-    
-    fn sub(self, other : Self) -> Self::Output {
-        let mut data : [Scalar; DIM] = self.data;
+
+    fn sub(self, other: Self) -> Self::Output {
+        let mut data: [Scalar; DIM] = self.data;
         for i in 0..DIM {
             data[i] -= other.data[i];
         }
-        Self::Output {data}
+        Self::Output { data }
     }
-    
 }
 
 impl<const DIM: usize> SubAssign for Vector<DIM> {
-
-    fn sub_assign(&mut self, other : Self) {
+    fn sub_assign(&mut self, other: Self) {
         for i in 0..DIM {
             self.data[i] -= other.data[i];
         }
     }
-    
 }
-
-
-
-
